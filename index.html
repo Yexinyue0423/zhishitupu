@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>天津金融 IEMP 知识图谱</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="title-block">
+          <p class="eyebrow">IEMP Knowledge Graph</p>
+          <h1>天津金融 IEMP 知识图谱</h1>
+          <p>近代天津金融人物、机构与资金/权力关系网络</p>
+        </div>
+        <div class="metric-strip" aria-label="图谱统计">
+          <div>
+            <span id="nodeCount">--</span>
+            <small>节点</small>
+          </div>
+          <div>
+            <span id="edgeCount">--</span>
+            <small>关系</small>
+          </div>
+          <div>
+            <span id="visibleCount">--</span>
+            <small>当前显示</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="panel controls-panel" aria-label="筛选控制">
+          <div class="panel-header">
+            <h2>筛选</h2>
+            <button class="icon-button" id="resetButton" type="button" title="重置筛选" aria-label="重置筛选">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+
+          <label class="search-box">
+            <i data-lucide="search"></i>
+            <input id="searchInput" type="search" placeholder="搜索人物、机构、关系、证据" />
+          </label>
+
+          <div class="control-group">
+            <label for="coreSelect">核心/边缘层级</label>
+            <select id="coreSelect">
+              <option value="all">全部层级</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="edgeLayerSelect">关系层</label>
+            <select id="edgeLayerSelect">
+              <option value="all">全部关系</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="range-label">
+              <label for="weightRange">最小边权重</label>
+              <output id="weightOutput">1</output>
+            </div>
+            <input id="weightRange" type="range" min="1" max="5" step="1" value="1" />
+          </div>
+
+          <fieldset class="control-group">
+            <legend>IEMP 主类</legend>
+            <div class="checks" id="iempChecks"></div>
+          </fieldset>
+
+          <label class="switch-row">
+            <input id="isolatedToggle" type="checkbox" />
+            <span>显示孤立节点</span>
+          </label>
+
+          <div class="control-actions">
+            <button class="primary-button" id="exportButton" type="button">
+              <i data-lucide="download"></i>
+              导出 PNG
+            </button>
+            <button class="ghost-button" id="fitButton" type="button">
+              <i data-lucide="maximize"></i>
+              适配视图
+            </button>
+          </div>
+
+          <div class="legend" id="legend"></div>
+        </aside>
+
+        <section class="graph-stage" aria-label="知识图谱画布">
+          <div class="graph-toolbar">
+            <div class="status-pill" id="statusText">加载图谱数据...</div>
+            <div class="zoom-tools">
+              <button class="icon-button" id="zoomOut" type="button" title="缩小" aria-label="缩小">
+                <i data-lucide="minus"></i>
+              </button>
+              <button class="icon-button" id="zoomIn" type="button" title="放大" aria-label="放大">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+          <svg id="graph" role="img" aria-label="天津金融 IEMP 知识图谱网络"></svg>
+        </section>
+
+        <aside class="panel details-panel" aria-label="节点详情">
+          <div class="panel-header">
+            <h2>详情</h2>
+            <span class="detail-tag" id="detailTag">未选择</span>
+          </div>
+          <div id="details" class="details-empty">
+            点击节点或关系查看描述、权力类型与证据来源。
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./data/graph-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
